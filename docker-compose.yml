@@ -1,0 +1,28 @@
+# docker-compose.yml
+services:
+    traefik:
+        image: traefik:v3.6
+        command:
+            - "--api.insecure=true"
+            - "--providers.docker=true"
+            - "--entrypoints.web.address=:80"
+            - "--api=true"
+
+            - "--log.level=INFO"
+            - "--accesslog=true"
+            - "--accesslog.format=json"
+            - "--accesslog.filepath=/logs/access.log"
+
+        ports:
+            - "80:80"
+            - "8080:8080"
+        volumes:
+            - /var/run/docker.sock:/var/run/docker.sock
+            - ./logs:/logs
+            - ./traefik.yml:/etc/traefik/traefik.yml:ro # mount static config
+            - ./dynamic.yml:/etc/traefik/dynamic.yml:ro # mount dynamic config (if using file provider)
+    # whoami.yml
+    whoami:
+        image: traefik/whoami
+        labels:
+            - "traefik.http.routers.whoami.rule=Host(`whoami.localhost`)"

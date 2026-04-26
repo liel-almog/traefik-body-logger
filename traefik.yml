@@ -1,0 +1,14 @@
+# traefik.yml
+api:
+  insecure: true
+entryPoints:
+  web:
+    address: ":80"
+providers:
+  docker: {}
+accessLog:
+  # JSON format
+  format: json
+  filePath: "/logs/access.log"
+log:
+  level: INFO
